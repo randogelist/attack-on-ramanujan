@@ -1,0 +1,210 @@
+Level-one Ramanujan at a fixed prime
+A finite Kloosterman certificate
+
+GL2_FIXED_PRIME_FINITE_KLOOSTERMAN_CERTIFICATE
+B-Tier mathematical derivation | Number-Theory
+
+1. Exact statement
+
+Fix a rational prime p. Use the weight-zero Hecke–Maass cusp forms for
+SL₂(Z), of both parities, with trivial central character. Normalize the Hecke
+eigenvalues by λπ(1) = 1. In unitary normalization the Satake polynomial is
+X² − λπ(p)X + 1. Let RP(p) mean that both roots have absolute value one for
+every such π, equivalently |λπ(p)| ≤ 2 for every π in this family.
+
+Write e(u) = exp(2πiu) and
+  S(a,b;c) = Σ_{x mod c, (x,c)=1} e((ax + b x⁻¹)/c),
+with S(a,b;1) = 1. For x > 0 set
+  h(r) = exp(−r²) cosh(πr),
+  g(x) = (2i/π) ∫_ℝ J_{2ir}(x) r exp(−r²) dr.
+For k ≥ 1 and m = p^k define the real finite sum
+  T_p(k) = Σ_{1 ≤ c ≤ m²} S(1,m²;c) g(4πm/c) / c.
+
+The theorem under discussion is the unconditional equivalence
+  RP(p)  ⇔  for every integer N ≥ 1 there is k ≥ N with T_p(k) < k².
+
+The arithmetic assertion on the right is open. The equivalence applies to the
+full specified spectral family at one prime. Applying it at every prime would
+give finite-place Ramanujan for the same family. Higher level, other central
+characters and higher rank require their own trace formula and local argument.
+
+2. Positive spectral weights at fixed p
+
+Use the positive-index Kuznetsov formula in [1, equations (2.18)–(2.19)] at
+the distinct indices (1,m²). Its identity term vanishes. For the untruncated
+modulus sum U_p(k) the formula is
+  U_p(k) = ∫ λπ(p^{2k}) dμ_h(π).
+The measure consists of the cusp atoms and the continuous Eisenstein measure.
+In the usual Fourier normalization each cusp atom has mass
+  wπ = |ρπ(1)|² h(rπ)/cosh(πrπ) = |ρπ(1)|² exp(−rπ²) > 0.
+The continuous measure is h(r) dr / (π |ζ(1+2ir)|²), with local roots
+p^{ir} and p^{−ir}. Its value at r=0 is interpreted by continuity. The
+positive measure has finite total mass M, by Kuznetsov at (1,1) and the
+small-x estimate in §3. Every wπ is independent of k.
+
+If the roots are α,α⁻¹, the Hecke recurrence gives
+  λπ(p^{2k}) = Σ_{ℓ=−k}^k α^{2ℓ}.
+In the tempered case its absolute value is at most 2k+1, including α=±1.
+If |λπ(p)|>2, the roots are real since λπ(p) is real. Choose |α|=ρπ>1.
+Every term in this even moment is positive and the sum is at least ρπ^{2k}.
+Thus the bounds on the full spectral integral are
+  all forms tempered      |U_p(k)| ≤ (2k+1)M,
+  one exceptional π       U_p(k) ≥ wπ ρπ^{2k} − (2k+1)M.
+The second inequality allows for every other spectral contribution and keeps
+the chosen π at its original positive weight.
+
+3. Finite modulus cutoff
+
+For fixed A>0 the integral defining g may be shifted to r=u−iA/2. For x>0
+its integrand is entire in r after the cosh factor has canceled. For
+0<x≤1 the Bessel series [2] and Stirling's bound for the reciprocal gamma
+factor give, uniformly in 0≤a≤A,
+  |J_{a+2iu}(x)| ≪_A x^a (1+|u|)^{O_A(1)} exp(π|u|).
+The Gaussian controls the horizontal integral and the vertical sides. Hence
+g(x)=O_A(x^A) near zero. In particular A=3 suffices. Both g and the
+Kloosterman sums are real by conjugation and the substitutions r↦−r and
+y↦−y in the defining integral and residue sum, respectively.
+
+The trivial bound |S(1,m²;c)|≤c now yields, as m→∞,
+  |U_p(k)−T_p(k)| ≪ m³ Σ_{c>m²} c⁻³ ≪ m⁻¹.
+Consequently RP(p) implies T_p(k)<k² for every sufficiently large k. A single
+exceptional π implies T_p(k)>k² for every sufficiently large k. This proves
+both directions of §1 and explains why an unbounded sequence suffices.
+
+4. Evidence for one finite pass
+
+For a specified p,k a witness can consist of rational interval enclosures for
+the finite sum with upper endpoint strictly less than k², together with the
+data used to verify their errors. Each S/c is a finite sum of real cosines
+divided by c. Enclose g on a finite r interval by validated quadrature and
+include a bound for the discarded Gaussian tail. For instance, for R≥2π,
+  |g(x) − (2i/π) ∫_{−R}^R J_{2ir}(x) r exp(−r²) dr|
+       ≤ (4/π) exp(x − R²/2).
+Indeed the Bessel series and the gamma modulus identity [2] give
+|J_{2ir}(x)| ≤ exp(x+π|r|). Use −r²+π|r|≤−r²/2 for |r|≥R. For an interval
+enclosure of T_p(k) the modulus sum already ends at m². Its analytic tail
+in §3 is used only to compare T_p(k) with the spectral quantity.
+
+A finite pass establishes the inequality for its recorded p,k. Closing RP(p)
+requires a proof that such witnesses exist for arbitrarily large k at that
+same prime. This note provides the witness specification and the equivalence.
+Numerical witnesses and a Lean formalization are outside its evidence.
+
+5. Conditional quadratic-field route to the open estimate
+
+This section records the related positive square and the arithmetic
+correlation it singles out. The only RH assumption here is that every
+quadratic Dedekind zeta function satisfies RH, for both signs of discriminant.
+
+For j≥0 put
+  G_j = Σ_{(c,p)=1} S(p^j,p^j;c) g(4πp^j/c)/c.
+At (1,p^{2j}), j≥1, the terms with p²|c vanish by summing the lifts of a
+unit modulo the preceding p-power. For c=pd with (d,p)=1 the p-factor is
+−1 and the remaining sum is S(p^{j−1},p^{j−1};d) by the Chinese remainder
+theorem. The spectral moment U_p(j) therefore equals G_j−p⁻¹G_{j−1}.
+Taking the difference of adjacent moments and adding 2M gives, for k≥2,
+  E_k = 2M + G_k − (1+p⁻¹)G_{k−1} + p⁻¹G_{k−2}
+      = ∫ |απ^k + απ^{−k}|² dμ_h(π).
+Indeed λπ(p^{2k})−λπ(p^{2k−2}) = απ^{2k}+απ^{−2k}, and the trace
+απ^k+απ^{−k} is real. RP(p) gives E_k≤4M. An exceptional atom gives
+E_k≥wπρπ^{2k} for every k. This identity is unconditional.
+
+To group the geometric side by quadratic field, proceed as follows. For m=p^j and (c,p)=1
+use S(m,m;c)=S(1,m²;c). Fix a smooth even ψ supported in (−3/4,3/4) whose
+integer translates sum to one. Let r_{m,u}(c) count roots of
+y²−uy+m²≡0 mod c and let a_{m,u}(c)=(μ*r_{m,u})(c), with μ the Möbius
+function and convolution in c. Then
+  S(1,m²;c) = Σ_{u∈Z} ψ(u/c) e(u/c) a_{m,u}(c).
+The roots are units here. Summing over one complete set of u mod c recovers
+the Kloosterman sum for r. Every proper-divisor term of the convolution has
+shorter period in u, so its frequency-one Fourier sum vanishes. Periodizing
+ψ restores the complete sum.
+
+Take the contribution of u with D=u²−4m² nonsquare and assign it to
+F=Q(√D). Denote by B_F(k) the sum of all such contributions to the signed
+combination of the three G_j above, with their displayed coefficients. Let
+s_k collect 2M and the square discriminants, including D=0. Under quadratic
+Dedekind RH, for each fixed p and every ε>0,
+  E_k = s_k + Σ_F B_F(k),
+  |s_k| + Σ_F |B_F(k)|² ≪_{p,ε} p^{εk}.                         (1)
+
+Derivation of (1). Split c smoothly into dyadic blocks c∼C. For nonsquare D
+the Dirichlet series of a_{m,u} is the Zagier series ℒ_D(s)/ζ(2s), with the
+p-factor omitted when c is restricted to (c,p)=1. This follows by sending
+a root y to 2y−u mod 2c, and from [3, equations (3)–(5)]. More explicitly,
+write D=d f², with d fundamental, and f'=f/p^{v_p(f)}. The good-modulus
+series is
+  [ℒ_{d(f')²}(s)/ζ(2s)] (1−χ_d(p)p^{−s})/(1−p^{−2s}).
+The finite conductor factors on Re s=1/2+η cost O_η((1+|D|)^η) after the
+usual divisor bound. The factorization ζ_F=ζ L(s,χ_d) and quadratic RH give
+hybrid Lindelöf for L(s,χ_d) on that line [4].
+
+To spell out the uniformity in the weight, put Y=m/C. The scaled smooth
+weight includes ψ(u/c)e(u/c), whose derivatives in log(c/C) are uniformly
+bounded on its support |u|≪C. When Y≥1, g and each fixed ordinary derivative
+are O_j(Y^{-1/2}) at argument comparable with Y. One proof uses the
+Mehler–Sonine integral [2]. The transform becomes a constant times
+∫₀^∞ cos(x cosh v) F(v) dv, where F is a cosine transform of
+r sinh(πr) exp(−r²) and has Gaussian decay with its derivatives. Stationary
+phase at v=0 and integration by parts away from zero give the stated bounds,
+also after differentiating in x. Thus the scaled weight and its q-th log
+derivative have L² norms O_q(Y^{q−1/2}) for q≥0. Mellin Plancherel and
+Cauchy–Schwarz below frequency Y, followed by the derivative bound above Y,
+give Mellin L¹ norm O_η(Y^η) with frequency weight (1+|v|)^η. When Y≤1
+the contour shift from §3, also for log derivatives, gives O_A(Y^A).
+Shifting the modulus series to Re s=1/2+η and shrinking η in terms of ε
+therefore bounds one nonsquare row by
+  O_ε(C^{−1/2}(mC)^ε min(1,(m/C)²)).
+Constants may depend on the fixed cutoff functions and p.
+
+There are O(C) possible u in a block. For a fixed field F the element
+(u+√D)/2 has norm m². At most 2j+1 integral ideals of F have this norm.
+In an imaginary field each has at most six generators of that norm. In a real
+field, the embeddings of a generator divided by m have absolute values between
+constant multiples of min(1,m/C) and max(1,C/m). Generators of the same ideal
+differ by norm-one units. Their logarithms, modulo sign, have spacing at least
+log((3+√5)/2), since a nontrivial totally positive norm-one unit has integral
+trace at least 3. Thus a field occurs O((j+1)(1+log⁺(C/m))) times per block.
+Cauchy–Schwarz within each field, followed by the triangle inequality in ℓ²
+over blocks, gives the squared bound in (1). There are O(log(2m)) blocks up to
+m and the subsequent blocks decay geometrically. The absolute sums over fields
+converge for fixed k by the same row bound with the O(C) count.
+
+For square D=v² the identity (u−v)(u+v)=4m² leaves O_p(j+1) traces,
+all at C≫m. At Re s=1+η the absolute series of the Möbius convolution is
+bounded by ζ(s) times the nonnegative root series at real s=1+η. The
+factorization in [3] bounds this by O_η((1+|D|)^η) for nonzero squares.
+For D=0 the Zagier series is ζ(2s−1). The small-argument decay sums the
+dyadic blocks, giving |s_k|≪_{p,ε}p^{εk}.
+
+Finally set
+  R_k = Re Σ_{F≠F'} B_F(k) conjugate(B_{F'}(k))     (ordered pairs).
+The identity |Σ_F B_F|²=Σ_F|B_F|²+R_k and (1) imply, under quadratic
+Dedekind RH,
+  RP(p) ⇔ liminf_{k→∞} log(1+max(R_k,0))/k = 0.
+Indeed temperedness bounds E_k uniformly. An exceptional atom forces
+E_k≥wπρπ^{2k} at every k, while the singular and same-field terms in (1)
+grow subexponentially. Its presence would force R_k ≫_π ρπ^{4k} eventually
+for the fixed p. The open input on this route is a one-sided upper bound for
+the signed sum over distinct fields along one unbounded sequence. No bound
+for the sum of the absolute pairwise products is required.
+
+References
+
+[1] O. Balkanova and D. Frolenkov, An Explicit Formula for the Second Moment
+    of Maass Form Symmetric Square L-functions, §2.3, (2.18)–(2.19).
+    https://ddd.uab.cat/pub/pubmat/pubmat_a2023v67n2/pubmat_a2023v67n2p611.pdf
+
+[2] NIST Digital Library of Mathematical Functions, gamma modulus, Bessel
+    series and Mehler–Sonine representation.
+    https://dlmf.nist.gov/5.4.E3
+    https://dlmf.nist.gov/10.2.E2
+    https://dlmf.nist.gov/10.9.E8
+
+[3] K. Soundararajan and M. P. Young, The Prime Geodesic Theorem, §2,
+    equations (3)–(5) and Lemma 2.1.
+    https://arxiv.org/abs/1011.5486
+
+[4] M. Čech, Applications of Multiple Dirichlet Series in Analytic Number
+    Theory, §1.3, equation (1.3.8).
+    https://spectrum.library.concordia.ca/id/eprint/990641/1/Cech_PhD_F2022.pdf
