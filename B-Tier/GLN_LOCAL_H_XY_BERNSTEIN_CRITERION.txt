@@ -1,0 +1,191 @@
+Local Ramanujan through Bernstein rows of the Hecke moments
+GLN_LOCAL_H_XY_BERNSTEIN_CRITERION
+B-Tier mathematical derivation | Number-Theory
+
+1. Statement
+
+Fix a number field F, a unitary cuspidal automorphic representation π of
+GL_n over F, and a finite place v at which π is unramified. Use the unitary
+normalization of the Satake parameters α₁,…,αₙ. Write ρ = max_a |α_a|.
+Let V_N be the total variation of the degree-N row defined in §2. For every
+nonnegative integer X and every finite real Y ≥ 0, define
+
+  H_(X,Y)(π,v)  ⇔  (N+1)(V_(N+1) − V_N) ≤ Y V_N for every N ≥ X.
+
+Then
+
+  lim_(N→∞) V_N^(1/N) = Γ,                 Γ = (ρ² + ρ⁻²)/2,
+
+and the following are equivalent for this fixed (π,v):
+
+  (i)   π_v is tempered.
+  (ii)  Every Bernstein row is nonnegative, equivalently V_N = 1 for all N.
+  (iii) H_(X,Y)(π,v) holds.
+  (iv)  liminf_(N→∞) log(V_N)/N = 0.
+  (v)   liminf_(m→∞) log(1+B_(2m))/m = 0, for the scalar in §3.
+
+Each fixed pair X,Y gives the equivalence. In particular, allowing X,Y to
+depend on (π,v) gives the same local criterion. Quantifying (i) over all
+such π and v gives the unramified finite-place Ramanujan conjecture.
+The growth law and the equivalences below are paper derivations.
+Establishing any of (ii)–(v) for every such pair is the open arithmetic step.
+
+2. Rows from the local Rankin–Selberg factor
+
+Unitarity identifies {α_a⁻¹} with {conj(α_a)}, with multiplicities. Thus
+min_a |α_a| = ρ⁻¹ and ρ ≥ 1. Put s_k = Σ_a α_a^k for every integer k,
+including s_0 = n. The unramified Rankin–Selberg denominator for π × π̃ is
+
+  P(t) = ∏_(a,b) (1 − β_ab t),             β_ab = α_a conj(α_b).
+  −t P′(t)/P(t) = Σ_(k≥1) |s_k|² t^k.
+
+The second equality follows by expanding the logarithmic derivative at zero.
+It identifies the arithmetic inputs as prime-power logarithmic-derivative
+coefficients. In particular s_(−k) = conj(s_k).
+
+Transport each of the n² parameters to a node and define its moments:
+
+  d_ab = (2 − β_ab − β_ab⁻¹)/4,            c_r = n⁻² Σ_(a,b) d_ab^r.
+  w_(N,j) = n⁻² binom(N,j) Σ_(a,b) d_ab^j (1−d_ab)^(N−j)
+          = binom(N,j) Σ_(ℓ=0)^(N−j) (−1)^ℓ binom(N−j,ℓ) c_(j+ℓ).
+  V_N = Σ_(j=0)^N |w_(N,j)|.
+
+All ordered pairs count with multiplicity. At index zero the corresponding
+monomial is the constant polynomial 1, including at the endpoints. Each
+c_r is a finite linear combination of |s_k|² for |k| ≤ r, since d_ab^r is
+a Laurent polynomial in β_ab and Σ β_ab^k = |s_k|². Conjugation permutes
+the nodes, so the rows are real. The binomial theorem gives row sum 1.
+In particular V_N ≥ 1, with equality exactly for a nonnegative row.
+
+Bernstein degree elevation gives, for 0 ≤ j ≤ N,
+
+  w_(N,j) = [(N+1−j) w_(N+1,j) + (j+1) w_(N+1,j+1)]/(N+1).
+
+Summing the triangle inequalities gives V_N ≤ V_(N+1). The coefficients
+carried by each entry of the finer row add to one.
+
+3. A sum of squares before any temperedness assumption
+
+Define Z_ab = 1−2d_ab = (β_ab+β_ab⁻¹)/2. The alternating sum of a row is
+
+  B_N = Σ_(j=0)^N (−1)^j w_(N,j)
+      = n⁻² Σ_(a,b) Z_ab^N
+      = (2⁻ᴺ/n²) Σ_(ℓ=0)^N binom(N,ℓ) |s_(N−2ℓ)|².                 (1)
+
+The last identity expands the Nth power before summing over a,b.
+In particular 0 ≤ B_N ≤ V_N. There is also a literal Gram representation.
+Take u_a = (α_a, α_a⁻¹)/√2 in ℂ², with inner product linear in its first
+argument. Then ⟨u_a,u_b⟩ = Z_ab, and in the Hilbert tensor power
+
+  B_N = ‖ n⁻¹ Σ_a u_a^(⊗N) ‖².
+
+This constructs the vectors for the actual Hecke scalar at every degree.
+The open inequality is an upper bound on this squared norm. Positivity
+already follows from (1), including for an exceptional local parameter.
+
+4. Exact exponential rate
+
+For β = β_ab one has d = −(β−1)²/(4β) and 1−d = (β+1)²/(4β). Hence
+
+  |d| + |1−d| = (|β|+|β|⁻¹)/2 ≤ Γ,
+
+since ρ⁻² ≤ |β| ≤ ρ². The triangle inequality and the binomial theorem give
+V_N ≤ Γ^N. When ρ=1 each β lies on the unit circle and d lies in [0,1].
+Thus every row is nonnegative and V_N=1.
+
+For the matching lower bound let Z_ab be as in §3. Every |Z_ab| ≤ Γ, and
+an index a with |α_a|=ρ gives Z_aa=Γ. Equality in
+|β+β⁻¹| ≤ |β|+|β|⁻¹ forces β real, so every extremal Z_ab is +Γ or −Γ.
+Let h≥1 count these ordered pairs. Finiteness of the list gives
+
+  lim_(m→∞) B_(2m)/Γ^(2m) = h/n².                                    (2)
+
+Indeed all extremal terms have the same even power and each other term
+divided by Γ has modulus strictly below one. This includes Γ=1. It follows
+that B_(2m)^(1/(2m)) → Γ. Since B_(2m) ≤ V_(2m) ≤ Γ^(2m), the same
+limit holds for the even rows. The inequalities V_(2m) ≤ V_(2m+1) ≤
+Γ^(2m+1) give the full limit.
+
+To finish §1, H_(X,Y) gives V_(N+1) ≤ (1+Y/(N+1)) V_N for N≥X.
+Taking logarithms and summing gives V_N = O_(X,Y,V_X)((N+1)^Y). The
+growth law then forces Γ=1, hence ρ=1. Conversely ρ=1 gives constant
+variation, so H_(0,0) and every H_(X,Y) hold. The same growth law gives
+(iv), and (2) gives (v). In the exceptional case the logarithmic growth
+rate of V_N is log Γ and the rate of 1+B_(2m) per m is 2 log Γ.
+
+5. A pole test for the same nodes
+
+The rational function M(z) = n⁻² Σ_(a,b) 1/(d_ab−z) is determined by the
+same moments, with expansion −Σ_(r≥0) c_r z^(−r−1) near infinity. Under
+temperedness it is the Stieltjes transform of a probability measure on
+[0,1], with positive imaginary part on the upper half-plane. If ρ>1,
+the diagonal node at |α_a|=ρ is
+
+  d_aa = (1−Γ)/2 = −sinh²(log ρ) < 0.
+
+Each copy of this node contributes the same residue −1/n², so its pole
+persists. Thus regularity of M at every point of the open negative real
+axis is another equivalent local criterion. The endpoint 0 is excluded
+from that test because tempered data may have a pole there.
+
+6. GL₂ in the single Hecke eigenvalue
+
+Assume trivial central character and write λ = λ_π(v). The local roots are
+the roots of x²−λx+1, with λ real. If |λ|≤2 they are conjugate reciprocals
+on the unit circle. If |λ|>2 they are real reciprocals. In either case
+the multiset of transported nodes is {0,0,δ,δ}, with δ = 1−λ²/4. Hence
+
+  w_(1,1) = δ/2 = (4−λ²)/8,                Γ = max(1, λ²/2−1).
+  V_N = (1+Γ^N)/2.
+  (N+1)(V_(N+1)−V_N)/V_N = (N+1)(Γ−1)Γ^N/(1+Γ^N).
+
+For δ in [0,1] the variation is one. For δ<0 the j=0 entry is positive
+and the other nonzero entries have sign (−1)^j. Their absolute sum is
+[1+(1−2δ)^N]/2. This also handles N=0 by the constant-row convention.
+Thus the first row already detects the local defect. The formula at all
+degrees measures its size and gives linear relative flux growth when
+|λ|>2. Proving the required sign for every cusp form still requires
+arithmetic control of λ.
+
+7. What a trace-formula family must supply
+
+Fix v and the chosen π. Along a sequence m→∞, allow a positive spectral
+measure μ_m on representations σ unramified at v. Suppose it contains
+the chosen π as an atom of mass a_m>0. Define
+
+  A_m = ∫ B_(2m)(σ,v) dμ_m(σ).
+
+Equation (1) gives a_m B_(2m)(π,v) ≤ A_m. Consequently the single bound
+
+  liminf_(m→∞) log(1+A_m/a_m)/m = 0
+
+implies temperedness of π_v. A sufficient way to obtain it on the same
+unbounded sequence is A_m ≤ exp(o(m)) and a_m ≥ exp(−o(m)). This
+formulation allows the family and its total mass to vary. Multiplying
+all weights by one common positive constant at each m leaves A_m/a_m
+unchanged.
+
+For a fixed finite positive nonzero measure μ the following stronger
+identity holds whenever Γ_σ is essentially bounded and the local data
+are measurable:
+
+  lim_(m→∞) (∫ B_(2m)(σ,v) dμ(σ))^(1/(2m)) = ess sup_μ Γ_σ.
+
+The upper bound follows from B_(2m) ≤ Γ_σ^(2m). Write G for the essential
+supremum. For 0<t<G the set {Γ_σ>t} has positive measure. On it
+B_(2m)(σ,v)/t^(2m) → ∞ by (2). Fatou's lemma gives the lower rate ≥t.
+Let t increase to G. In particular a positively weighted exceptional form
+raises the exponential rate of the positive spectral average.
+
+The companion note GL2_FIXED_PRIME_FINITE_KLOOSTERMAN_CERTIFICATE.txt
+gives a specific level-one Kuznetsov criterion at a fixed rational prime.
+Its arithmetic target T_p(k)<k² along an unbounded sequence and its signed
+distinct-field correlation are described there. The present derivation
+uses the local Rankin–Selberg coefficients for general n. An upper
+estimate for the actual family retaining the chosen atom remains open.
+
+Reference for the automorphic normalization
+
+D. Ramakrishnan, A Mild Tchebotarev Theorem for GL(n), §1, especially the
+unramified Rankin–Selberg factor and the discussion preceding Theorem 1.2.
+https://arxiv.org/abs/1003.4498
