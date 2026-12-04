@@ -1,0 +1,36 @@
+{
+  "schema": "attack-on-ramanujan-ci-environment-v1",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "package": "Endpoint",
+  "target": "+RamanujanEndpoint:leanArts",
+  "manifest": "Endpoint/lake-manifest.json",
+  "provider_observation": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "provider_adopted_pin": null,
+  "production": false,
+  "runner": {
+    "target": "WSL-Leaner",
+    "distribution": "Leaner",
+    "windows_base_path": "E:\\WSL\\Leaner",
+    "scheduler_repository": "randogelist/test",
+    "pool_label": "leaner-e",
+    "verified_routing_slots": 12,
+    "project_push_routing": "explicit_test_main_request_only",
+    "fallback": null,
+    "threads_per_worker": 16,
+    "diagnostics_root": "/var/lib/leaner-ci-diagnostics",
+    "diagnostic_reader": "/usr/local/lib/leaner-ci/native_diagnostics.py",
+    "github_polling": false,
+    "github_artifact_uploads": false,
+    "direct_remote_assistant_connected": false
+  },
+  "workflow_specification": "CI_WORKFLOW.md",
+  "machine_contract": "ci/workflow.json",
+  "evidence": {
+    "source_contract_present": true,
+    "native_request_submitted": false,
+    "native_work_pass": false,
+    "axiom_audit": false,
+    "final_certification": false
+  }
+}
