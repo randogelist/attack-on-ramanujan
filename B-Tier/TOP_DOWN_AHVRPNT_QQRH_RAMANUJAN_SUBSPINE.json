@@ -1,0 +1,131 @@
+{
+  "schema": "attack-on-ramanujan-top-down-subspine-v1",
+  "classification": "B_TIER_CONDITIONAL_TOP_DOWN_ARCHITECTURE",
+  "date": "2026-12-04",
+  "branch": "main",
+  "root": {
+    "id": "R0",
+    "name": "FIXED_PRIME_RAMANUJAN_EXPONENT_ZERO",
+    "statement": "Theta(p) = 0",
+    "equivalent_statement": "For every level-one weight-zero Hecke-Maass cusp form with trivial central character, |lambda_pi(p)| <= 2.",
+    "top_down_role": "assumed only for calibration",
+    "final_proof_premise_allowed": false,
+    "status": "OPEN_ROOT"
+  },
+  "upstream_register": {
+    "repository": "randogelist/attack-on-stokes",
+    "submodule_path": "attack-on-stokes",
+    "commit": "27ee96db0eadfacc222af4d82350dab7dcaed4df",
+    "policy": "Use exact source paths, declarations, hypotheses and evidence statuses. Submodule presence does not promote evidence."
+  },
+  "nodes": [
+    {
+      "id": "E1",
+      "name": "EXACT_CUMULATIVE_KUZNETSOV_EXPONENT_DETECTOR",
+      "statement": "lim_K log(1 + sum_{k<=K}|T_p(k)|^2)/K = 4 Theta(p) log p",
+      "dependencies": [],
+      "status": "B_TIER_CLOSED",
+      "source": "B-Tier/GL2_FIXED_PRIME_FINITE_KLOOSTERMAN_CERTIFICATE.txt"
+    },
+    {
+      "id": "E2",
+      "name": "AHVRPNT_ACTUAL_KUZNETSOV_PACKET_REALIZATION",
+      "statement": "Construct an actual AHVRPNT arithmetic packet whose C^K readout equals (T_p(1),...,T_p(K)) up to exp(o(K)) error.",
+      "dependencies": [
+        "attack-on-stokes/PriorityBase/AHVRPNT/",
+        "attack-on-stokes/PriorityBase/README.md",
+        "attack-on-stokes/endpoints/BRIDGE_SOURCE_INDEX.md"
+      ],
+      "root_assumption_forbidden": true,
+      "status": "OPEN_BRIDGE"
+    },
+    {
+      "id": "E3",
+      "name": "QQRH_COHERENT_KUZNETSOV_ENERGY_RECEIVER",
+      "statement": "Embed the actual arithmetic packet into one admissible QQRH positive coherent energy while preserving the cross-row sum up to exp(o(K)) distortion.",
+      "dependencies": [
+        "attack-on-stokes/endpoints/BRIDGE_SOURCE_INDEX.md",
+        "attack-on-stokes/endpoints/MAIN_FRONTIER.json",
+        "attack-on-stokes/PriorityBase/README.md"
+      ],
+      "root_assumption_forbidden": true,
+      "status": "OPEN_BRIDGE"
+    },
+    {
+      "id": "E4",
+      "name": "AHVRPNT_QQRH_RAMANUJAN_SUBEXPONENTIAL_CONTROL_LEDGER",
+      "statement": "Prove log Z_K <= kappa K + o(K), subexponential distortion, and subexponential non-Z source controls for every fixed epsilon > 0, with one unchanged arithmetic target.",
+      "dependencies": [
+        "E2",
+        "E3"
+      ],
+      "root_assumption_forbidden": true,
+      "status": "OPEN_BRIDGE"
+    },
+    {
+      "id": "E5",
+      "name": "AHVRPNT_QQRH_RAMANUJAN_TOP_DOWN_RECEIVER",
+      "statement": "E2 + E3 + E4 + arbitrary-epsilon QQRH terminal regularity imply Theta(p)=0.",
+      "dependencies": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "uses_root_assumption": false,
+      "status": "B_TIER_CONDITIONAL_CLOSED"
+    }
+  ],
+  "work_batches": [
+    {
+      "id": "B1",
+      "name": "CLASSICAL_KLOOSTERMAN_CUBIC_GLOBAL_PROFILE_MATCH",
+      "target_node": "E3",
+      "obligations": [
+        "finite Fourier and inversion phase",
+        "rational/Eisenstein residue embedding and ramified factors",
+        "Bessel transform as source archimedean profile",
+        "modulus cutoff and denominator normalization",
+        "coherent sum across distinct moduli",
+        "source admissibility and PositiveAt capacity"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "B2",
+      "name": "CUBIC_THETA_GRAM_TO_POSITIVEAT_NORMALIZED_ENERGY",
+      "target_nodes": [
+        "E3",
+        "E4"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "B3",
+      "name": "AHVRPNT_ACTUAL_KUZNETSOV_PACKET_REALIZATION",
+      "target_node": "E2",
+      "status": "OPEN"
+    }
+  ],
+  "top_down_order": [
+    "R0",
+    "E1",
+    "E3",
+    "E2",
+    "E4"
+  ],
+  "final_proof_order": [
+    "E2",
+    "E3",
+    "E4",
+    "E1",
+    "R0"
+  ],
+  "evidence": {
+    "local_lean_execution": false,
+    "remote_compilation": false,
+    "kernel_audit": false,
+    "a_tier_claim": false,
+    "unconditional_ramanujan_claim": false
+  }
+}
