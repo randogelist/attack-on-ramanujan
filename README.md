@@ -59,6 +59,18 @@ This is a **conditional B-Tier closure**, not an unconditional proof. The two op
 
 [Read the AHVRPNT–QQRH Ramanujan exponent transfer theorem and obligation ledger](B-Tier/AHVRPNT_QQRH_RAMANUJAN_EXPONENT_TRANSFER.txt)
 
+## Top-down proof mode
+
+The active construction now starts from the root $\Theta(p)=0$ as a **calibration hypothesis**. It derives the exact subexponential Kuznetsov energy that a successful AHVRPNT–QQRH realization must reproduce, then removes the root assumption and proves an independent receiving theorem under three open bridge contracts:
+
+1. `CLASSICAL_KLOOSTERMAN_CUBIC_GLOBAL_PROFILE_MATCH`;
+2. `CUBIC_THETA_GRAM_TO_POSITIVEAT_NORMALIZED_ENERGY`;
+3. `AHVRPNT_ACTUAL_KUZNETSOV_PACKET_REALIZATION`.
+
+The root assumption is forbidden in those bridge contracts. Once they are discharged independently, the receiving theorem gives the Ramanujan exponent zero.
+
+[Read the top-down B-Tier subspine](B-Tier/TOP_DOWN_AHVRPNT_QQRH_RAMANUJAN_SUBSPINE.txt) · [Machine-readable node and work-batch register](B-Tier/TOP_DOWN_AHVRPNT_QQRH_RAMANUJAN_SUBSPINE.json)
+
 ## Unramified $\mathrm{GL}_n$ and the Bernstein criterion
 
 Fix a unitary cuspidal representation $\pi$ and an unramified finite place $v$. Let $\rho$ be the largest modulus of its normalized Satake parameters. The degree-$N$ Bernstein row of the local Rankin–Selberg moments has total variation $V_N$ with exact growth
@@ -71,9 +83,9 @@ Thus local Ramanujan is equivalent to $H_{X,Y}$ for any fixed nonnegative intege
 
 [Read the B-Tier proof, the one-eigenvalue $\mathrm{GL}_2$ formula, and the spectral weight condition](B-Tier/GLN_LOCAL_H_XY_BERNSTEIN_CRITERION.txt)
 
-## Cross-project submodule
+## Pinned upstream theorem register
 
-[`attack-on-stokes`](attack-on-stokes) is included as a Git submodule for the shared QQRH, Hilbert-energy, representation and regularity infrastructure used by the AHVRPNT–QQRH Ramanujan transfer program.
+[`attack-on-stokes`](attack-on-stokes) is included as a pinned Git submodule for the existing AHVRPNT, QQRH, HVR, positive-Gram, representation and regularity declarations used by the transfer program. The Ramanujan repository owns the new cross-project adapters and exponent endpoint. Submodule presence does not promote a candidate, conditional theorem or work pass into final certification.
 
 Initialize it after cloning with:
 
