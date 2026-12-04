@@ -1,0 +1,281 @@
+NAVIERAMANUJAN
+==============
+A fixed-input Navier–Stokes equivalence for the conjectural divisor exponent 1/4
+B-Tier | 2026-12-04
+
+Branch: none (standalone mathematical text)
+Target: NAVIERAMANUJAN
+Status: Unconditional equivalence derived on paper; conjectural endpoint open.
+        No Lean verification or final certification is claimed.
+
+
+1. THE CENTRAL STATEMENT
+------------------------
+
+Let d(n) be the number of positive divisors of n, and let
+
+    Δ(x) := Σ_{n≤x} d(n) − x log x − (2γ_E − 1)x,
+
+where γ_E is the Euler–Mascheroni constant.
+
+On the unit three-torus T³ = (R/Z)³, fix the single initial velocity
+
+    u₀(x₁,x₂,x₃) = ({x₁} − 1/2)e₂.
+
+For every viscosity ν>0, let u_ν be the exact unforced incompressible
+Navier–Stokes shear solution with this initial condition.
+
+Define
+
+    S(ν) := Σ_{1≤n≤ν⁻¹} u_ν^(2)(1, ν⁻²/n, 0, 0).
+
+Spatial arguments are taken modulo 1. Integer summation bounds are
+understood with floors. The superscript (2) denotes the second velocity
+component, not its square.
+
+THEOREM (NAVIERAMANUJAN EQUIVALENCE, on paper).
+
+    [ For every ε>0, Δ(x) = O_ε(x^(1/4+ε)) as x→∞ ]
+                           ⇔
+    [ For every ε>0, S(ν) = O_ε(ν^(−1/2−ε)) as ν→0⁺ ].
+
+Equivalently, the NSE-side condition is
+
+    ∀ ε>0, limsup_{ν→0⁺} ν^(1/2+ε) |S(ν)| < ∞.
+
+This is a fixed-input, fixed-time, real-positive-viscosity statement.
+No general nonlinear NSE regularity hypothesis is needed.
+
+The number-theoretic target here is the Dirichlet divisor problem with
+optimal conjectural exponent 1/4. It is not the automorphic Ramanujan
+conjecture about Satake parameters.
+
+
+2. EXACT NSE REALIZATION
+------------------------
+
+Set ψ(y) := {y} − 1/2 on R/Z, choosing ψ(k) = −1/2 for integers k.
+Then u₀ = ψ(x₁)e₂ is divergence-free, mean-zero, and in L²(T³;R³).
+With normalized Haar measure, ||u₀||²₂ = 1/12.
+
+The unforced incompressible NSE are
+
+    ∂ₜu + (u·∇)u = −∇P + νΔu,
+    ∇·u = 0.
+
+For a velocity of the form v(t,x₁)e₂, the convection term is zero:
+
+    (u·∇)u = v ∂₂(v e₂) = 0.
+
+Thus the following is an exact solution, with constant pressure:
+
+    ψ_ν(t,y) := e^(νt∂ᵧ²) ψ(y),
+    u_ν(t,x) := ψ_ν(t,x₁)e₂.
+
+It is globally smooth for t>0 and continuous at t=0 in L², with the
+same initial datum for every ν. The sawtooth datum is not smooth at
+its jump, which does not obstruct this explicit heat evolution.
+
+In the sequel ψ_ν(y) abbreviates ψ_ν(1,y).
+
+
+3. ARITHMETIC SAMPLING IDENTITY
+-------------------------------
+
+Let x≥2 and M=floor(√x). The Dirichlet hyperbola identity is
+
+    Σ_{n≤x} d(n) = 2Σ_{n≤M} floor(x/n) − M².
+
+The exact relation floor(y) = y − 1/2 − ψ(y) gives
+
+    Σ_{n≤x} d(n) = 2x H_M − M − M² − 2Σ_{n≤M} ψ(x/n),
+
+where H_M=Σ_{n≤M}1/n.
+
+Using H_M=log M+γ_E+1/(2M)+O(M⁻²), and M=√x+O(1), gives
+
+    Δ(x) = −2Σ_{n≤√x} ψ(x/n) + O(1).                 (A)
+
+For completeness, the cancellation in the deterministic remainder is
+
+    2x log(M/√x) + x − M² = O(1),
+    x/M − M = O(1),
+    x/M² = O(1).
+
+For the first identity, write x=M²+z with 0≤z<2M+1 and expand
+−x log(1+z/M²)+z. This proves the claimed O(1) bound, including
+integer values of x under the stated convention for ψ.
+
+
+4. QUANTITATIVE HEAT REGULARIZATION
+----------------------------------
+
+Write dist(y,Z) for the distance from y to the nearest integer.
+There are absolute C,c>0 such that, for 0<ν≤1,
+
+    |ψ_ν(y) − ψ(y)| ≤ C exp(−c dist(y,Z)²/ν).        (B)
+
+Proof. Let W be a real centered Gaussian of variance 2ν. Periodic
+heat convolution is ψ_ν(y)=E[ψ(y+W)]. Since E[W]=0,
+
+    ψ_ν(y)−ψ(y) = −E[floor(y+W)−floor(y)].
+
+The integer difference is zero if |W|<dist(y,Z), and otherwise its
+absolute value is at most |W|+1. A Gaussian tail bound proves (B).
+At an integer the right side is O(1), so the jump causes no exception.
+
+Fix X≥2, X≤x≤2X. For δ≥0, set
+
+    N_x(δ) := #{n≤√x : dist(x/n,Z)≤δ}.
+
+For 0≤δ≤1/2, every counted n divides some positive integer k with
+
+    |k−x|≤nδ≤√(2X)δ.
+
+There are O(1+δ√X) possible k, all of size O(X). Each has at most
+O_ε(X^ε) positive divisors by the elementary divisor bound.
+Consequently
+
+    N_x(δ) ≪_ε X^ε(1+δ√X).                         (C)
+
+The same bound for δ≥1/2 follows from N_x(δ)≤√(2X).
+
+Partition distances into shells j√ν≤dist(x/n,Z)<(j+1)√ν.
+Combining (B) and (C), and summing the Gaussian weights, yields
+
+    Σ_{n≤√x}|ψ_ν(x/n)−ψ(x/n)|
+      ≪_ε X^ε Σ_{j≥0} e^(−cj²)(1+(j+1)√(Xν))
+      ≪_ε X^ε(1+√(Xν)).                             (D)
+
+Therefore, uniformly for X≤x≤2X and 0<ν≤1,
+
+    Δ(x) = −2Σ_{n≤√x} u_ν^(2)(1,x/n,0,0)
+           + O_ε(X^ε(1+√(Xν))).                    (E)
+
+This is the unconditional NAVIERAMANUJAN sampling identity.
+
+
+5. THE CRITICAL VISCOSITY SCALING
+--------------------------------
+
+Choose ν=x^(−1/2), equivalently x=ν⁻². Then √x=ν⁻¹ and
+
+    √(xν)=x^(1/4)=ν^(−1/2).
+
+Equation (E) becomes
+
+    Δ(x) = −2Σ_{n≤√x} u_{x^(−1/2)}^(2)(1,x/n,0,0)
+           + O_ε(x^(1/4+ε)),
+
+or, in the viscosity coordinate,
+
+    Δ(ν⁻²) = −2 S(ν) + O_ε(ν^(−1/2−2ε)).          (F)
+
+Because ε is arbitrary, (F) proves both directions of the equivalence
+in Section 1. For example, an NSE bound with exponent −1/2−ε becomes
+a divisor bound with exponent 1/4+ε/2; conversely a divisor bound with
+exponent 1/4+ε/2 becomes an NSE bound with exponent −1/2−ε.
+
+The choice ν=x^(−1/2) is a convenient critical smoothing scale for
+this error estimate, not a viscosity selection law derived from NSE.
+
+
+6. STOKES INTERFERENCE FORMULATION
+-----------------------------------
+
+On the positive-frequency shear space, let H e_n=n²e_n, n≥1.
+Here H is the dimensionless Stokes operator: the actual negative
+Laplacian on the unit torus has eigenvalues 4π²n².
+Let P_M project onto the first M positive-frequency modes.
+
+The Fourier series of the smoothed sawtooth is absolutely convergent:
+
+    ψ_ν(y) = −(1/π) Σ_{h≥1} e^(−4π²νh²) sin(2πhy)/h.
+
+Hence
+
+    Σ_{n≤√x} ψ_ν(x/n)
+      = −(1/π) Σ_{h≥1} [e^(−4π²νh²)/h]
+                      Im Tr(P_M exp(2πihx H^(−1/2))).
+
+This provides an exact operator reformulation of the signed sampling
+problem. The inverse square-root Stokes generator has eigenvalues 1/n.
+At the critical scale x=ν⁻², M=floor(ν⁻¹), the required estimate is
+
+    |Σ_{h≥1} [e^(−4π²νh²)/h]
+             Im Tr(P_M exp(2πihν⁻² H^(−1/2)))|
+        ≪_ε ν^(−1/2−ε)  for every ε>0.              (G)
+
+No cancellation is implied just by the existence of the trace or the
+positivity of the heat kernel. The signed reciprocal phases matter.
+
+
+7. DEDEKIND AHVR: PROPOSED CONDITIONAL CLOSURE CHAIN
+---------------------------------------------------
+
+Within the wider arithmetic spectral program, retain Dedekind RH as
+an explicit hypothesis. Dedekind AHVR refers to the conditional
+self-adjoint spectral realization of Dedekind zeta zeros, and AHVRPNT
+to the corresponding arithmetic spectral reconstruction.
+
+The proposed research chain is
+
+    Dedekind RH
+         ↓  conditional spectral construction
+    Dedekind AHVR / AHVRPNT
+         ↓  OPEN: transfer to signed reciprocal-phase cancellation
+    NAVIERAMANUJAN sampling estimate (G)
+         ⇕  unconditional equivalence (F)
+    Δ(x) = O_ε(x^(1/4+ε)) for every ε>0.
+
+A proof of the open transfer would establish the divisor conjecture
+conditionally on the specified Dedekind RH hypotheses. At present,
+no such transfer has been derived. In particular, reconstruction of
+arithmetic spectra by itself does not control the phase-sensitive
+sampling sum. No additional closure claim is made.
+
+
+8. THEOREM REGISTER AND EVIDENCE BOUNDARY
+----------------------------------------
+
+NAVIERAMANUJAN_FIXED_INPUT_SHEAR
+    Unconditional exact NSE construction; derived on paper.
+
+NAVIERAMANUJAN_SAMPLING_IDENTITY
+    Unconditional quantitative heat-regularized arithmetic identity (E).
+
+NAVIERAMANUJAN_QUARTER_EXPONENT_EQUIVALENCE
+    Unconditional equivalence (F) between two conjectural estimates.
+
+NAVIERAMANUJAN_RECIPROCAL_STOKES_TRACE
+    Unconditional spectral trace representation.
+
+NAVIERAMANUJAN_AHVR_TRANSFER
+    Open analytical bridge; Dedekind RH is retained as a hypothesis.
+
+NAVIERAMANUJAN_QUARTER_EXPONENT_CLOSURE
+    Open. Not established by global regularity of the shear solution.
+
+No Lean execution, kernel audit, repository change, or certification
+was performed for this text. The mathematical equivalence uses
+classical hyperbola decomposition, the elementary divisor bound and
+Gaussian heat smoothing. Its novelty as a formulation is not assessed.
+
+
+ENDPOINT
+--------
+
+One fixed initial datum. One observation time. One viscosity parameter.
+One signed analytical estimate equivalent to the optimal divisor
+exponent 1/4.
+
+    u₀(x) = ({x₁} − 1/2)e₂
+
+    ∀ ε>0,  limsup_{ν→0⁺} ν^(1/2+ε)
+                |Σ_{1≤n≤ν⁻¹} u_ν^(2)(1,ν⁻²/n,0,0)| < ∞
+
+                           ⇔
+
+    ∀ ε>0,  Δ(x) = O_ε(x^(1/4+ε)).
+
+END NAVIERAMANUJAN B-TIER
