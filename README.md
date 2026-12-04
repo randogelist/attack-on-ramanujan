@@ -23,9 +23,41 @@ $$
 
 Kuznetsov gives every cusp form a fixed positive weight. A tempered spectrum makes the sum grow at most linearly in $k$. One exceptional form forces exponential growth for every sufficiently large $k$. The finite modulus cutoff costs $O(p^{-k})$.
 
-**The open arithmetic step** is to prove that the inequality holds at arbitrarily large exponents for the same prime. A rigorous upper enclosure below $k^2$ witnesses one exponent. The note also derives the three-power sum of squares and explains how quadratic Dedekind RH controls the contributions from each field paired with itself. The signed correlation between distinct fields remains open.
+**The open arithmetic step** is to prove that the inequality holds at arbitrarily large exponents for the same prime. A rigorous upper enclosure below $k^2$ witnesses one exponent. The note also derives the three-power sum of squares and explains how quadratic Dedekind RH controls the contributions from each field paired with itself. The signed correlation between distinct fields remains open on that route.
 
 [Read the B-Tier derivation, finite witness specification, and quadratic-field reduction](B-Tier/GL2_FIXED_PRIME_FINITE_KLOOSTERMAN_CERTIFICATE.txt)
+
+## AHVRPNT + QQRH arithmetic–regularity transfer
+
+The new B-Tier architecture separates the remaining work into two complementary systems:
+
+- **AHVRPNT** supplies the actual prime-power, completed-$L$, character and zero/Hilbert arithmetic realization.
+- **QQRH** supplies a positive coherent Gram energy, an arbitrary-$\varepsilon$ terminal regularity estimate and the cofinal closure mechanism.
+
+For
+
+$$
+\mathcal E_p(K)=1+\sum_{k\le K}|T_p(k)|^2,
+$$
+
+the fixed-prime exponent satisfies
+
+$$
+\lim_{K\to\infty}\frac{\log \mathcal E_p(K)}{K}
+=4\Theta(p)\log p.
+$$
+
+The conditional transfer theorem states that an exact AHVRPNT realization of the Kuznetsov packet, together with a coherent QQRH energy embedding of subexponential distortion, gives
+
+$$
+\Theta(p)\le \frac{\kappa\sigma}{4\log p},
+$$
+
+where $\sigma$ is the residual normalized QQRH energy rate and $\log Z_K\le \kappa K+o(K)$. Arbitrary-$\varepsilon$ QQRH closure forces $\sigma=0$, hence $\Theta(p)=0$ and Ramanujan at $p$.
+
+This is a **conditional B-Tier closure**, not an unconditional proof. The two open bridges are the exact global arithmetic/profile match and the normalized QQRH source-energy domination with all capacity and control conditions preserved.
+
+[Read the AHVRPNT–QQRH Ramanujan exponent transfer theorem and obligation ledger](B-Tier/AHVRPNT_QQRH_RAMANUJAN_EXPONENT_TRANSFER.txt)
 
 ## Unramified $\mathrm{GL}_n$ and the Bernstein criterion
 
