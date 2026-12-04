@@ -1,0 +1,537 @@
+AHVRPNT + QQRH FOR THE RAMANUJAN EXPONENT
+AHVRPNT_QQRH_RAMANUJAN_EXPONENT_TRANSFER
+B-Tier conditional mathematical derivation | Number-Theory
+Date: 2026-12-04
+Branch: main
+
+======================================================================
+0. STATUS AND EVIDENCE BOUNDARY
+======================================================================
+
+This note records a conditional B-Tier closure architecture for the
+fixed-prime Ramanujan conjecture for level-one weight-zero Hecke--Maass cusp
+forms with trivial central character.
+
+The central division of labor is:
+
+  AHVRPNT = arithmetic realization and identification;
+  QQRH    = positive coherent energy, regularity and cofinal closure.
+
+The theorem proved below is a conditional implication. It does not assert
+that the two required cross-project adapters have already been constructed.
+It does not prove Ramanujan unconditionally.
+
+Evidence classification:
+
+  * Existing fixed-prime Kuznetsov criterion: B-Tier derivation already
+    published in this repository.
+  * Existing local GL_n Bernstein growth criterion: B-Tier derivation already
+    published in this repository.
+  * AHVRPNT fixed-character prime-power reconstruction: existing project
+    theorem, retaining its ArithmeticHilbertVectorResolvent hypothesis.
+  * QQRH terminal positive-energy machinery: existing source theorems,
+    retaining their exact PositiveAt hypotheses and quantifier order.
+  * AHVRPNT-to-QQRH arithmetic/energy matching: OPEN.
+  * Lean, Lake or kernel execution for this note: NONE.
+  * Native E: worker compilation or theorem-level axiom audit: NONE.
+  * A-Tier, Soft A-Tier or unconditional closure: NOT CLAIMED.
+
+No local Lean execution is required for this paper derivation.
+
+======================================================================
+1. FIXED-PRIME RAMANUJAN EXPONENT
+======================================================================
+
+Fix a rational prime p. Let A_1 be the family of level-one weight-zero
+Hecke--Maass cusp forms with trivial central character. For pi in A_1, write
+its unitary-normalized Satake pair at p as
+
+  {alpha_pi(p), alpha_pi(p)^(-1)}.
+
+Set
+
+  rho_pi(p) = max(|alpha_pi(p)|, |alpha_pi(p)|^(-1)) >= 1,
+
+  Theta(p) = sup_pi log(rho_pi(p)) / log p.
+
+The fixed-prime Ramanujan assertion is
+
+  RP(p)  <=>  Theta(p)=0
+
+and is equivalent to
+
+  |lambda_pi(p)| <= 2
+
+for every pi in A_1.
+
+For m=p^k, define the finite Kloosterman observable
+
+  T_p(k)
+    = sum_(1 <= c <= m^2)
+        S(1,m^2;c)/c * g(4*pi*m/c),
+
+where
+
+  g(x) = (2i/pi) integral_R J_(2ir)(x) r exp(-r^2) dr.
+
+The companion note
+
+  B-Tier/GL2_FIXED_PRIME_FINITE_KLOOSTERMAN_CERTIFICATE.txt
+
+proves the unconditional equivalence
+
+  RP(p)
+    <=>
+  for every N>=1 there exists k>=N with T_p(k)<k^2.
+
+The same Kuznetsov argument gives the quantitative cumulative detector below.
+
+======================================================================
+2. EXACT CUMULATIVE EXPONENT DETECTOR
+======================================================================
+
+Define
+
+  E_p(K) = 1 + sum_(k=1)^K |T_p(k)|^2.
+
+Let mu_h be the positive Kuznetsov spectral measure used in the companion
+note and put
+
+  U_p(k) = integral lambda_pi(p^(2k)) d mu_h(pi).
+
+The finite-modulus cutoff satisfies
+
+  T_p(k) = U_p(k) + O_p(p^(-k)).
+
+If every local component is tempered, then
+
+  |lambda_pi(p^(2k))| <= 2k+1,
+
+so T_p(k) has at most polynomial growth.
+
+If one cusp form pi is exceptional, its fixed Kuznetsov atom has mass
+w_pi>0 and, writing rho=rho_pi(p)>1,
+
+  U_p(k) >= w_pi rho^(2k) - O(k).
+
+The remaining spectrum contributes at most the corresponding family upper
+rate. Taking the supremum over pi and using the standard finite local
+unitarity bound gives
+
+  lim_(K->infinity) (1/K) log E_p(K)
+    = 4 Theta(p) log p.                                      (2.1)
+
+Equivalently,
+
+  Theta(p)
+    = [1/(4 log p)]
+      lim_(K->infinity) (1/K) log E_p(K).                    (2.2)
+
+Therefore
+
+  RP(p)  <=>  E_p(K)=exp(o(K)).                              (2.3)
+
+Equation (2.1) is the quantitative endpoint to which the combined
+AHVRPNT--QQRH architecture will be applied.
+
+======================================================================
+3. THE AHVRPNT ARITHMETIC SIDE
+======================================================================
+
+The relevant AHVRPNT source provides, for a primitive Dirichlet character
+chi and a compactly supported real test f, a theorem of the shape
+
+  ArithmeticHilbertVectorResolvent
+    -> Tendsto (primeStatistic chi X f)
+               (zeroStatistic chi f).
+
+The current source declaration is
+
+  AHVR.zeroCountingMeasure_from_primePowers.
+
+The source also constructs the centered prime-power transform and proves,
+under its raw character estimate, the complex continuation identity
+throughout Re(s)>1/2:
+
+  fullMellin_chi(s)
+    = completionCorrection_chi(s)
+      - Lambda_chi'(s)/Lambda_chi(s).
+
+The relevant declaration is
+
+  AHVR.PrimeReconstruction.fullMellin_eq_correctedResponse.
+
+Thus AHVRPNT supplies a rigorous language for the following arithmetic tasks:
+
+  (A1) bind a finite prime-power packet to an actual primitive character;
+  (A2) retain the completed-L normalization and local correction factors;
+  (A3) recover the actual complex logarithmic response, not only its modulus;
+  (A4) recover the actual zero/Hilbert observable associated with the packet;
+  (A5) pass from finite cutoffs to the completed arithmetic object with an
+       explicit boundary-error mechanism.
+
+For the present Ramanujan application, package these requirements into the
+following interface.
+
+DEFINITION 3.1 -- AHVR arithmetic realization at p.
+
+AHVRArithmeticRealization(p) means that for every K there is an actual finite
+arithmetic packet X_(p,K), constructed from prime powers and completed-L data,
+and a map
+
+  arith_(p,K) : X_(p,K) -> C^K
+
+such that its output is exactly
+
+  arith_(p,K)(x_(p,K))
+    = (T_p(1),...,T_p(K)),                                  (3.1)
+
+or differs from it by an error e_(p,K) satisfying
+
+  ||e_(p,K)||_2 = exp(o(K)).                                (3.2)
+
+The identity must retain all finite local factors, the Bessel/archimedean
+profile, the modulus cutoff and the common coherent phase. A similarity of
+formulas is not enough.
+
+AHVRPNT strongly motivates this interface and supplies its fixed-character
+prime-to-completed-L components. The complete identity (3.1) for the actual
+Kuznetsov packet is an open cross-project adapter.
+
+======================================================================
+4. THE QQRH REGULARITY SIDE
+======================================================================
+
+The QQRH source constructs structured arithmetic rows whose energy is a
+positive coherent square. For one admissible source instance, the associated
+B-Tier row expansion has the form
+
+  E_source(Z) = ||sum_d V_d(Z)||^2,                          (4.1)
+
+hence
+
+  E_source(Z)
+    = sum_d ||V_d(Z)||^2
+      + sum_(d != e) <V_d(Z),V_e(Z)>.                       (4.2)
+
+The important feature is that QQRH controls the whole coherent sum, including
+the potentially positive off-diagonal alignment.
+
+The source terminal machinery is based on
+
+  OAI.SevenEighths.CenteredMomentEnergyCertifiedExistence
+     .terminal_certificate
+
+and
+
+  OAI.SevenEighths.CenteredMomentEnergyCappedWidthInduction
+     .certified_terminal.
+
+For data satisfying the exact PositiveAt hypotheses, it yields an eventual
+bound of the form
+
+  E_source(Z)
+    <= C_positive * D_Phi * [profileControl(S)]^2
+       * (1+|t|+height)^J * Z^(width+epsilon).                (4.3)
+
+The constants and threshold may depend on the fixed source data exactly as
+allowed by the source theorem. The capacity condition, masks, character,
+profiles, slot widths, heights, finite control set and zero extensions must
+all be preserved.
+
+Normalize away the natural source width:
+
+  E_QQRH^norm(Z) = 1 + Z^(-width) E_source(Z).                (4.4)
+
+Then (4.3) becomes
+
+  E_QQRH^norm(Z)
+    <= 1 + C_positive * D_Phi * [profileControl(S)]^2
+       * (1+|t|+height)^J * Z^epsilon.                       (4.5)
+
+This is the regularity mechanism: after natural normalization, the residual
+exponent epsilon may be chosen arbitrarily small, provided all source
+hypotheses and the source quantifier order are respected.
+
+======================================================================
+5. THE IDENTIFICATION / ENERGY TRANSFER INTERFACE
+======================================================================
+
+AHVRPNT identifies the actual arithmetic object. QQRH regularizes a coherent
+positive Gram. The required bridge is one-sided; a global isomorphism is not
+needed.
+
+DEFINITION 5.1 -- AHVRPNT--QQRH transfer at p.
+
+An AHVRPNTQQRHTransfer(p) consists, for every sufficiently large K, of:
+
+  * a QQRH scale Z_K>1 and an admissible PositiveAt source instance;
+  * an AHVR arithmetic packet x_(p,K);
+  * a realization map J_(p,K) into the QQRH source row;
+  * a distortion factor A_K>=1;
+
+such that
+
+  E_p(K)
+    <= A_K * E_QQRH^norm(Z_K),                              (5.1)
+
+and
+
+  log A_K = o(K),                                           (5.2)
+
+  log Z_K <= kappa*K + o(K)                                 (5.3)
+
+for some finite kappa independent of epsilon.
+
+The remaining source controls must obey
+
+  log [
+    C_positive(K,epsilon)
+    * D_Phi(K)
+    * profileControl_K(S)^2
+    * (1+|t_K|+height_K)^J
+  ] = o(K)                                                  (5.4)
+
+for every fixed epsilon>0 used in the terminal estimate.
+
+The transfer must preserve the coherent sum. Mapping each modulus, field or
+character into an orthogonal direct-sum component and then discarding the
+cross terms does not establish (5.1).
+
+Concrete candidate subbridges are:
+
+  CLASSICAL_KLOOSTERMAN_CUBIC_GLOBAL_PROFILE_MATCH
+
+and
+
+  CUBIC_THETA_GRAM_TO_POSITIVEAT_NORMALIZED_ENERGY.
+
+Finite Fourier/inversion identities and exact Kloosterman Gram formulas make
+these plausible, but their complete global profile and normalization match is
+not claimed here.
+
+======================================================================
+6. QUANTITATIVE TRANSFER THEOREM
+======================================================================
+
+THEOREM 6.1 -- AHVRPNT_QQRH_RAMANUJAN_EXPONENT_TRANSFER.
+
+Fix p. Assume AHVRArithmeticRealization(p) and AHVRPNTQQRHTransfer(p).
+Suppose that, for one residual source rate sigma>=0, the normalized QQRH
+energy satisfies
+
+  E_QQRH^norm(Z_K)
+    <= exp(o(K)) * Z_K^sigma.                               (6.1)
+
+Then
+
+  Theta(p) <= kappa*sigma / (4 log p).                      (6.2)
+
+In particular, if the QQRH terminal estimate is available through the same
+transfer for every epsilon>0, then
+
+  Theta(p)=0,
+
+and hence RP(p).
+
+PROOF.
+
+From (5.1), (5.2), (5.3) and (6.1),
+
+  log E_p(K)
+    <= log A_K + o(K) + sigma log Z_K
+    <= kappa*sigma*K + o(K).
+
+Divide by K and take the upper limit:
+
+  limsup_(K->infinity) [log E_p(K)/K]
+    <= kappa*sigma.
+
+Apply the exact cumulative exponent identity (2.1):
+
+  4 Theta(p) log p <= kappa*sigma.
+
+This proves (6.2).
+
+If the same admissible transfer works for every epsilon>0 in (4.5), with the
+non-Z controls satisfying (5.4), take sigma=epsilon. Then
+
+  Theta(p) <= kappa*epsilon/(4 log p)
+
+for every epsilon>0, so Theta(p)=0. QED.
+
+======================================================================
+7. CONDITIONAL B-TIER CLOSURE
+======================================================================
+
+The preceding theorem gives the concise root implication
+
+  AHVRArithmeticRealization(p)
+    + AHVRPNTQQRHTransfer(p)
+    + QQRH arbitrary-epsilon normalized regularity
+      -> RP(p).                                             (7.1)
+
+This is a conditional B-Tier closure.
+
+It is stronger than a binary implication because any nonzero residual energy
+rate gives a quantitative exponent bound:
+
+  normalized residual rate sigma
+    -> Theta(p) <= kappa*sigma/(4 log p).                    (7.2)
+
+Thus incomplete QQRH closure would still produce a partial Ramanujan bound.
+Cofinal QQRH closure, where the residual rate tends to zero, forces the exact
+Ramanujan exponent zero.
+
+======================================================================
+8. OPTIONAL DEDEKIND-RH SUPPLY ROUTE
+======================================================================
+
+Quadratic Dedekind RH remains a useful arithmetic supplier but is not built
+into the final logical form (7.1).
+
+Under quadratic Dedekind RH, the existing field decomposition gives
+
+  E_k = s_k + sum_F B_F(k),
+
+  |s_k| + sum_F |B_F(k)|^2 <= C_(p,epsilon) p^(epsilon*k).
+
+This controls the singular and same-field diagonal contributions. The open
+part is the positive coherent correlation among distinct fields.
+
+AHVRPNT can realize each quadratic character's completed arithmetic response;
+QQRH is intended to control the coherent sum. Therefore one optional route is
+
+  quadratic Dedekind RH
+    -> AHVR character realization
+    -> QQRH coherent-energy realization
+    -> RP(p).
+
+The direct modulus/Kloosterman route of Theorem 6.1 is logically cleaner and
+does not require quadratic Dedekind RH as a final hypothesis.
+
+======================================================================
+9. GENERAL GL_n EXTENSION
+======================================================================
+
+The companion note
+
+  B-Tier/GLN_LOCAL_H_XY_BERNSTEIN_CRITERION.txt
+
+proves that, for a fixed unitary cuspidal pi and unramified place v, with
+largest normalized Satake modulus rho_(pi,v), the Bernstein-row variation
+has exact rate
+
+  lim_(N->infinity) V_N^(1/N)
+    = Gamma_(pi,v)
+    = (rho_(pi,v)^2 + rho_(pi,v)^(-2))/2.
+
+Writing
+
+  theta_(pi,v)=log rho_(pi,v)/log q_v,
+
+one has
+
+  theta_(pi,v)
+    = [1/(2 log q_v)] arcosh(Gamma_(pi,v)).                  (9.1)
+
+Therefore an AHVRPNT--QQRH transfer giving a subexponential coherent upper
+bound for the actual local Rankin--Selberg/Bernstein rows would imply
+Gamma_(pi,v)=1 and hence theta_(pi,v)=0.
+
+The fixed-prime GL_2 theorem is the first concrete target. A general GL_n
+implementation requires a trace formula or arithmetic family retaining the
+chosen representation with subexponential positive spectral weight.
+
+======================================================================
+10. EXACT REMAINING OBLIGATIONS
+======================================================================
+
+The architecture is reduced to two substantive open bridges.
+
+OPEN BRIDGE A -- arithmetic/global-profile match.
+
+Construct the actual AHVR packet and prove that its QQRH/cubic-theta row has
+exactly the classical Kuznetsov coefficients
+
+  S(1,p^(2k);c)/c * g(4*pi*p^k/c)
+
+for all k<=K and all retained c, including:
+
+  * the archimedean Bessel transform;
+  * local factors at p and at ramified primes;
+  * all conductor and completion normalizations;
+  * zero extensions and common phases;
+  * the finite modulus cutoff;
+  * coherent summation across different moduli.
+
+OPEN BRIDGE B -- normalized source-energy domination.
+
+Prove (5.1)--(5.4) for the matched source rows, with:
+
+  * one admissible QQRH source instance at each K;
+  * log Z_K=O(K);
+  * subexponential profile, height, conductor and distortion costs;
+  * the exact PositiveAt capacity condition;
+  * the source theorem's quantifier order;
+  * arbitrary epsilon>0 without changing the arithmetic target.
+
+Once A and B are proved, no additional Ramanujan-specific cancellation
+premise remains: Theorem 6.1 supplies the exponent-zero conclusion.
+
+======================================================================
+11. LOGICAL LEDGER
+======================================================================
+
+Established or already published at B-Tier:
+
+  [!] Fixed-prime Ramanujan <=> cofinal finite Kloosterman witnesses.
+  [!] Exact local GL_n Bernstein growth law and H_(X,Y) criterion.
+  [!] Cumulative Kloosterman energy detects the fixed-prime exponent.
+  [!] AHVRPNT fixed-character prime-power/zero reconstruction interface.
+  [!] AHVRPNT complex completed-response continuation under its hypotheses.
+  [!] QQRH positive coherent row energy and terminal PositiveAt bound under
+      its exact hypotheses.
+  [!] Conditional quantitative transfer theorem, Sections 5--7.
+
+Open:
+
+  [ ] AHVRPNT arithmetic packet = actual Kuznetsov/Kloosterman packet.
+  [ ] Actual packet -> QQRH global profile with coherent-sum preservation.
+  [ ] Subexponential normalized distortion and control ledger.
+  [ ] Matching Lean formalization and external native theorem audit.
+
+Final classification:
+
+  CONDITIONAL B-TIER CLOSURE: YES.
+  UNCONDITIONAL RAMANUJAN PROOF: NO.
+  A-TIER / LEAN-VERIFIED CLOSURE: NO.
+
+======================================================================
+12. SOURCE MAP
+======================================================================
+
+Ramanujan repository:
+
+  B-Tier/GL2_FIXED_PRIME_FINITE_KLOOSTERMAN_CERTIFICATE.txt
+  B-Tier/GLN_LOCAL_H_XY_BERNSTEIN_CRITERION.txt
+
+AHVRPNT source declarations:
+
+  project/audit/Closure.lean
+  project/src/AHVRPrimeArithmetic.lean
+  project/src/AHVRPrimeBoundary.lean
+  project/src/AHVRPrimeContinuation.lean
+  project/src/AHVRPrimeMellin.lean
+
+QQRH / positive-energy source declarations:
+
+  OAI/NumberTheory/DirichletL/Energy/Bands.lean
+  OAI/NumberTheory/DirichletL/Energy/CertifiedExistence.lean
+  OAI/NumberTheory/DirichletL/Energy/CappedWidthInduction.lean
+  OAI/NumberTheory/CubicMoment/Theta/CubicThetaKloostermanOperator.lean
+  OAI/NumberTheory/CubicMoment/Theta/CubicThetaKloostermanExactEnergy.lean
+  OAI/NumberTheory/CubicMoment/Theta/CubicThetaGramKloosterman.lean
+
+The source map records interfaces and provenance. It is not a claim that the
+cross-project adapters in Section 10 already occur as compiled declarations.
