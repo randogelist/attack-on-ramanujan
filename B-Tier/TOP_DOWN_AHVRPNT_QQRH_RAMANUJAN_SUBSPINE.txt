@@ -1,0 +1,469 @@
+TOP_DOWN_AHVRPNT_QQRH_RAMANUJAN_SUBSPINE
+B-Tier conditional proof architecture | Number-Theory
+Date: 2026-12-04
+Branch: main
+Mode: TOP_DOWN / ROOT_CALIBRATION_THEN_INDEPENDENT_RECEIVER
+
+======================================================================
+0. STATUS AND METHOD
+======================================================================
+
+This note reverses the construction order for the fixed-prime Ramanujan
+problem.
+
+We begin by assuming the desired root statement in a calibration layer:
+
+  RP(p) :<=> Theta(p)=0.
+
+From that root we recover the exact energy behavior that any successful
+AHVRPNT--QQRH realization must reproduce. We then erase the root assumption
+and state an independent receiving theorem whose hypotheses are only:
+
+  * actual AHVRPNT arithmetic realization;
+  * exact or subexponentially distorted identification with the Ramanujan
+    Kuznetsov packet;
+  * QQRH positive coherent energy domination;
+  * cofinal scale and subexponential control estimates.
+
+The root assumption is therefore a design and calibration device. It is not
+an allowed premise of the final proof.
+
+Classification:
+
+  CONDITIONAL B-TIER ROOT ASSEMBLY: YES.
+  TOP-DOWN CALIBRATION: YES.
+  INDEPENDENT AHVRPNT/QQRH ADAPTERS: OPEN.
+  UNCONDITIONAL RAMANUJAN PROOF: NO.
+  A-TIER OR FINAL LEAN CERTIFICATION: NO.
+  LOCAL LEAN, LAKE OR KERNEL EXECUTION: NONE.
+
+The upstream theorem/status register is the pinned submodule
+
+  attack-on-stokes
+
+at commit
+
+  27ee96db0eadfacc222af4d82350dab7dcaed4df.
+
+Its files are used with their recorded hypotheses and evidence statuses.
+A source file, wrapper or structural analogy is not promoted into a theorem.
+
+======================================================================
+1. ROOT R0 -- FIXED-PRIME RAMANUJAN EXPONENT ZERO
+======================================================================
+
+Fix a rational prime p. For every level-one weight-zero Hecke--Maass cusp
+form pi with trivial central character, let
+
+  rho_pi(p)
+    = max(|alpha_pi(p)|, |alpha_pi(p)|^(-1)) >= 1,
+
+  Theta(p)
+    = sup_pi log(rho_pi(p))/log p.
+
+The root is
+
+  R0(p) : Theta(p)=0.                                      (R0)
+
+Equivalently,
+
+  |lambda_pi(p)| <= 2
+
+for every pi in the family.
+
+This root is not assumed in the final receiving theorem. It is assumed only
+inside the calibration theorem of Section 3.
+
+======================================================================
+2. EDGE E1 -- THE EXACT KUZNETSOV ENERGY DETECTOR
+======================================================================
+
+For m=p^k, define
+
+  T_p(k)
+    = sum_(1 <= c <= m^2)
+        S(1,m^2;c)/c * g(4*pi*m/c),
+
+where g is the fixed Bessel transform from
+
+  B-Tier/GL2_FIXED_PRIME_FINITE_KLOOSTERMAN_CERTIFICATE.txt.
+
+Put
+
+  E_p(K) = 1 + sum_(k=1)^K |T_p(k)|^2.
+
+The already derived quantitative detector is
+
+  lim_(K->infinity) [log E_p(K)/K]
+    = 4 Theta(p) log p.                                    (E1.1)
+
+Hence
+
+  R0(p)
+    <=> E_p(K)=exp(o(K)).                                  (E1.2)
+
+Status:
+
+  E1 = CLOSED AT B-TIER.
+
+This is the terminal scalar readout. Every downstream bridge is judged by
+whether it reproduces E_p(K) with only subexponential distortion.
+
+======================================================================
+3. TOP-DOWN CALIBRATION THEOREM
+======================================================================
+
+THEOREM TD-CALIBRATION.
+Assume R0(p). Then the actual Kuznetsov packet
+
+  t_(p,K) = (T_p(1),...,T_p(K)) in C^K
+
+satisfies
+
+  1 + ||t_(p,K)||_2^2 = exp(o(K)).                         (3.1)
+
+Consequently, any proposed arithmetic/energy realization of t_(p,K) is
+correctly normalized at exponential scale only if its total distortion is
+exp(o(K)).
+
+PROOF.
+Equation (3.1) is exactly (E1.2). QED.
+
+USE OF THE THEOREM.
+
+The calibration theorem determines:
+
+  * the correct cumulative norm rather than a pointwise bound;
+  * the natural exponential scale K;
+  * the admissible loss class exp(o(K));
+  * the requirement that the coherent sum, not merely diagonal energy, be
+    preserved;
+  * the requirement that the QQRH residual exponent tend to zero.
+
+It does not construct an AHVR witness, a QQRH source state or an adapter.
+Those must be supplied independently.
+
+======================================================================
+4. EDGE E2 -- AHVRPNT ARITHMETIC REALIZATION CONTRACT
+======================================================================
+
+For every K, define an abstract packet type X_(p,K). An independent
+AHVRPNT arithmetic realization consists of a packet x_(p,K) and a readout
+
+  A_(p,K) : X_(p,K) -> C^K
+
+such that
+
+  A_(p,K)(x_(p,K)) = t_(p,K) + e_(p,K),                    (E2.1)
+
+with
+
+  1 + ||e_(p,K)||_2^2 = exp(o(K)).                         (E2.2)
+
+The construction must bind the packet to actual arithmetic data and retain:
+
+  * primitive characters or the exact modulus packet;
+  * completed-L normalization;
+  * the complex logarithmic response and its phase;
+  * the Bessel/archimedean transform g;
+  * the local factors at p and ramified primes;
+  * the finite modulus cutoff c <= p^(2k);
+  * one common coherent sum over all retained arithmetic rows.
+
+Relevant registered upstream support includes:
+
+  attack-on-stokes/PriorityBase/AHVRPNT/
+  attack-on-stokes/PriorityBase/README.md
+  attack-on-stokes/endpoints/BRIDGE_SOURCE_INDEX.md
+
+The register distinguishes the unconditional conductor-one amendments from
+the general character theorem retaining ArithmeticHilbertVectorResolvent.
+
+The remaining independent theorem is named
+
+  AHVRPNT_ACTUAL_KUZNETSOV_PACKET_REALIZATION.              (E2)
+
+Status:
+
+  FIXED-CHARACTER AHVRPNT COMPONENTS: REGISTERED.
+  ACTUAL KUZNETSOV PACKET REALIZATION: OPEN BRIDGE.
+
+The root R0(p) is forbidden as a hypothesis of E2.
+
+======================================================================
+5. EDGE E3 -- QQRH POSITIVE COHERENT RECEIVER
+======================================================================
+
+For every sufficiently large K and every residual parameter epsilon>0,
+choose an admissible QQRH source instance at a scale Z_K>1. Let
+
+  E_source(K,epsilon)
+
+be its PositiveAt coherent energy, and let w_K be its natural source width.
+Define
+
+  E_Q^norm(K,epsilon)
+    = 1 + Z_K^(-w_K) E_source(K,epsilon).                   (E3.1)
+
+The source terminal machinery has the abstract form
+
+  E_Q^norm(K,epsilon)
+    <= 1 + C_(K,epsilon) Z_K^epsilon,                       (E3.2)
+
+where C_(K,epsilon) contains the source diagonal control, finite profile
+control, height factor and all fixed-state constants.
+
+The required receiver is a map
+
+  J_(p,K) : X_(p,K) -> H_Q(K)
+
+such that
+
+  1 + ||A_(p,K)(x_(p,K))||_2^2
+    <= D_K E_Q^norm(K,epsilon),                             (E3.3)
+
+with
+
+  log D_K = o(K).                                           (E3.4)
+
+Equation (E3.3) must preserve the coherent arithmetic sum. Sending each
+modulus, field or character into mutually orthogonal components and then
+throwing away their cross terms is not an admissible receiver.
+
+The remaining independent theorem is named
+
+  QQRH_COHERENT_KUZNETSOV_ENERGY_RECEIVER.                  (E3)
+
+Candidate registered sources and status maps are found through
+
+  attack-on-stokes/endpoints/BRIDGE_SOURCE_INDEX.md
+  attack-on-stokes/endpoints/MAIN_FRONTIER.json
+  attack-on-stokes/PriorityBase/README.md.
+
+The exact QQRH PositiveAt and cubic/Kloosterman source declarations remain at
+the pinned revisions recorded by that register.
+
+Status:
+
+  POSITIVE COHERENT ENERGY ARCHITECTURE: REGISTERED.
+  ACTUAL KUZNETSOV RECEIVER: OPEN BRIDGE.
+
+The root R0(p) is forbidden as a hypothesis of E3.
+
+======================================================================
+6. EDGE E4 -- COFINAL SCALE AND CONTROL LEDGER
+======================================================================
+
+The receiver must satisfy, for one finite kappa independent of epsilon,
+
+  log Z_K <= kappa*K + o(K),                                (E4.1)
+
+  log D_K = o(K),                                           (E4.2)
+
+and, for every fixed epsilon>0,
+
+  log C_(K,epsilon) = o(K).                                 (E4.3)
+
+The same arithmetic target t_(p,K) must be used while epsilon tends to zero.
+Changing the target packet with epsilon would not prove R0(p).
+
+All capacity inequalities, masks, finite controls, source heights, character
+choices, radial profiles, zero extensions and quantifier order from PositiveAt
+must remain valid.
+
+The corresponding theorem is named
+
+  AHVRPNT_QQRH_RAMANUJAN_SUBEXPONENTIAL_CONTROL_LEDGER.      (E4)
+
+Status:
+
+  ABSTRACT LEDGER: DEFINED.
+  DISCHARGE FOR THE ACTUAL PACKET: OPEN BRIDGE.
+
+======================================================================
+7. EDGE E5 -- RECEIVING THEOREM, INDEPENDENT OF THE ROOT
+======================================================================
+
+THEOREM TD-RECEIVER.
+Fix p. Assume E2, E3 and E4. Assume the registered QQRH terminal estimate is
+available for the matched source instance for every epsilon>0. Then R0(p).
+
+PROOF.
+
+From (E2.1)--(E2.2), the triangle inequality and absorption of fixed
+constants,
+
+  E_p(K)
+    <= exp(o(K)) [1 + ||A_(p,K)(x_(p,K))||_2^2].            (7.1)
+
+From E3,
+
+  E_p(K)
+    <= exp(o(K)) E_Q^norm(K,epsilon).                       (7.2)
+
+Using the QQRH terminal estimate and E4,
+
+  log E_p(K)
+    <= epsilon log Z_K + o(K)
+    <= kappa*epsilon*K + o(K).                              (7.3)
+
+Therefore
+
+  limsup_(K->infinity) log E_p(K)/K <= kappa*epsilon.       (7.4)
+
+This holds for every epsilon>0, so
+
+  lim_(K->infinity) log E_p(K)/K = 0.                       (7.5)
+
+By E1.1,
+
+  4 Theta(p) log p = 0.
+
+Thus Theta(p)=0 and R0(p). QED.
+
+IMPORTANT NON-CIRCULARITY CHECK.
+
+The proof of TD-RECEIVER uses only E1, E2, E3, E4 and the registered QQRH
+terminal estimate. It does not use TD-CALIBRATION or R0(p).
+
+Status:
+
+  E5 = CONDITIONAL B-TIER CLOSURE, CLOSED UNDER E2+E3+E4.
+
+======================================================================
+8. TOP-DOWN NODE ORDER
+======================================================================
+
+The construction order is deliberately the reverse of the final implication.
+
+TOP-DOWN DESIGN ORDER:
+
+  R0  Ramanujan exponent zero [assumed calibration]
+   |
+   v
+  E1  exact cumulative energy rate [closed]
+   |
+   v
+  E3  required QQRH normalized coherent receiver [open]
+   |
+   v
+  E2  required AHVRPNT actual arithmetic packet [open]
+   |
+   v
+  E4  required subexponential scale/control ledger [open].
+
+FINAL PROOF ORDER:
+
+  registered AHVRPNT arithmetic
+   + E2 exact packet binding
+   + registered QQRH coherent energy
+   + E3 receiver
+   + E4 cofinal controls
+     -> E1 subexponential Kuznetsov energy
+     -> R0 Ramanujan exponent zero.
+
+The top-down assumption identifies what must be built. The bottom-up final
+proof must discharge the same nodes without that assumption.
+
+======================================================================
+9. FIRST WORK BATCH
+======================================================================
+
+The first bridge to construct is E3 in a target-specific form:
+
+  CLASSICAL_KLOOSTERMAN_CUBIC_GLOBAL_PROFILE_MATCH.         (B1)
+
+Input:
+
+  the actual vector t_(p,K) and its modulus decomposition.
+
+Output:
+
+  one QQRH/cubic positive-Gram row whose coherent readout is t_(p,K), up to
+  exp(o(K)) error.
+
+Required exact checks:
+
+  B1.1 finite Fourier and inversion phase;
+  B1.2 rational/Eisenstein residue embedding and ramified local factors;
+  B1.3 Bessel transform g as the source archimedean profile;
+  B1.4 modulus cutoff and denominator normalization;
+  B1.5 preservation of the coherent sum across distinct c;
+  B1.6 source admissibility and PositiveAt capacity.
+
+The second bridge is the normalized estimate:
+
+  CUBIC_THETA_GRAM_TO_POSITIVEAT_NORMALIZED_ENERGY.          (B2)
+
+Input:
+
+  the matched B1 source row.
+
+Output:
+
+  (E3.3), (E4.1), (E4.2), and (E4.3) for arbitrary epsilon>0.
+
+The third bridge is the arithmetic binding:
+
+  AHVRPNT_ACTUAL_KUZNETSOV_PACKET_REALIZATION.              (B3)
+
+Input:
+
+  the actual finite prime/modulus data and the completed-L character packets.
+
+Output:
+
+  (E2.1)--(E2.2), compatible with the same B1 source row.
+
+Preferred order inside the top-down project:
+
+  B1 -> B2 -> B3 -> TD-RECEIVER.
+
+This order first fixes the receiving geometry and normalization, then binds
+the arithmetic realization to that already-fixed target.
+
+======================================================================
+10. REGISTER AND EVIDENCE POLICY
+======================================================================
+
+For every reused Stokes result record:
+
+  upstream_repository = randogelist/attack-on-stokes
+  upstream_commit     = 27ee96db0eadfacc222af4d82350dab7dcaed4df
+  source_path         = exact path
+  declaration         = exact name, if a Lean declaration is used
+  status              = LEAN_WORK_PASS | LEAN_SOURCE |
+                        B_TIER_CONDITIONAL | B_TIER_PAPER |
+                        OPEN_BRIDGE | OPEN_GOAL | CONJECTURE
+  hypotheses          = exact retained hypotheses
+  evidence            = exact receipt or null
+  ramanujan_role      = E2 | E3 | E4 | supporting
+
+No status is promoted because the repository is present as a submodule.
+A work pass is not final certification. An imported conditional theorem
+remains conditional. Structural QQRH or HVR analogies require exact adapters.
+
+======================================================================
+11. CURRENT LEDGER
+======================================================================
+
+  [!=!] R0 root statement frozen.
+  [!=!] E1 exact exponent detector derived at B-Tier.
+  [!=!] TD-CALIBRATION derived from the assumed root.
+  [!=!] E2 arithmetic realization contract specified.
+  [!=!] E3 coherent QQRH receiver contract specified.
+  [!=!] E4 scale/control ledger specified.
+  [!=!] E5 conditional receiving theorem proved on paper.
+  [    ] B1 global Kloosterman/cubic profile match.
+  [    ] B2 normalized QQRH energy domination.
+  [    ] B3 AHVRPNT actual Kuznetsov packet binding.
+  [    ] Lean formalization of the receiving theorem.
+  [    ] Native E: work pass for any future Lean package.
+  [    ] Final theorem certification and evidence promotion.
+
+Final classification:
+
+  TOP-DOWN CONDITIONAL SUBSPINE: CONSTRUCTED.
+  CONDITIONAL ROOT CLOSURE UNDER B1+B2+B3: YES.
+  B1+B2+B3: OPEN.
+  UNCONDITIONAL RAMANUJAN: NOT CLAIMED.
