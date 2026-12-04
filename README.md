@@ -70,3 +70,15 @@ $$
 Thus local Ramanujan is equivalent to $H_{X,Y}$ for any fixed nonnegative integer $X$ and finite $Y\ge 0$. This condition bounds $(N+1)(V_{N+1}-V_N)$ by $YV_N$ at every degree $N\ge X$. The even-degree alternating sum $B_{2m}$ is a sum of squares of genuine Hecke power sums. The open arithmetic step is a subexponential upper bound along one sequence for the chosen representation and place.
 
 [Read the B-Tier proof, the one-eigenvalue $\mathrm{GL}_2$ formula, and the spectral weight condition](B-Tier/GLN_LOCAL_H_XY_BERNSTEIN_CRITERION.txt)
+
+## Cross-project submodule
+
+[`attack-on-stokes`](attack-on-stokes) is included as a Git submodule for the shared QQRH, Hilbert-energy, representation and regularity infrastructure used by the AHVRPNT–QQRH Ramanujan transfer program.
+
+Initialize it after cloning with:
+
+```sh
+git submodule update --init --recursive
+```
+
+The repository records an exact gitlink commit. The `branch = main` entry in `.gitmodules` is an update hint only; the submodule does not move until the parent repository explicitly updates its gitlink.

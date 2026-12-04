@@ -1,0 +1,4 @@
+[submodule "attack-on-stokes"]
+	path = attack-on-stokes
+	url = https://github.com/randogelist/attack-on-stokes.git
+	branch = main
