@@ -1,0 +1,58 @@
+{
+  "schema": "attack-on-ramanujan-endpoint-v1",
+  "branch": "main",
+  "classification": "B_TIER_CONDITIONAL_LEAN_ENDPOINT_SOURCE",
+  "package_path": "Endpoint",
+  "module": "RamanujanEndpoint",
+  "declaration": "AttackOnRamanujan.AHVRPNT_QQRH_RAMANUJAN_ENDPOINT",
+  "build_target": "+RamanujanEndpoint:leanArts",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "root": {
+    "predicate": "AttackOnRamanujan.FixedPrimeRamanujan theta",
+    "definition": "theta = 0",
+    "assumed_by_endpoint": false
+  },
+  "certificate": {
+    "type": "AttackOnRamanujan.AHVRPNTQQRHRamanujanCertificate p theta",
+    "fields": [
+      {
+        "name": "detector",
+        "contract": "HasKuznetsovLowerRate p theta targetEnergy",
+        "node": "E1",
+        "status": "B_TIER_SUPPLIED"
+      },
+      {
+        "name": "arithmetic",
+        "contract": "AHVRPNTActualPacket targetEnergy packetEnergy",
+        "node": "E2",
+        "status": "OPEN_BRIDGE"
+      },
+      {
+        "name": "receiver",
+        "contract": "QQRHCoherentReceiver packetEnergy qqrhEnergy",
+        "node": "E3",
+        "status": "OPEN_BRIDGE"
+      },
+      {
+        "name": "control",
+        "contract": "EventuallySubexponential qqrhEnergy",
+        "node": "E4",
+        "status": "OPEN_BRIDGE"
+      }
+    ]
+  },
+  "upstream_register": {
+    "path": "attack-on-stokes",
+    "commit": "27ee96db0eadfacc222af4d82350dab7dcaed4df",
+    "role": "status-aware source theorem register"
+  },
+  "evidence": {
+    "source_constructed": true,
+    "local_lean_execution": false,
+    "native_work_pass": false,
+    "axiom_audit": false,
+    "final_certification": false,
+    "unconditional_ramanujan_claim": false
+  }
+}
