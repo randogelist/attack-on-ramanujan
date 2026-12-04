@@ -71,6 +71,20 @@ The root assumption is forbidden in those bridge contracts. Once they are discha
 
 [Read the top-down B-Tier subspine](B-Tier/TOP_DOWN_AHVRPNT_QQRH_RAMANUJAN_SUBSPINE.txt) · [Machine-readable node and work-batch register](B-Tier/TOP_DOWN_AHVRPNT_QQRH_RAMANUJAN_SUBSPINE.json)
 
+## Lean-facing endpoint
+
+The first formal target is now frozen as
+
+```lean
+AttackOnRamanujan.AHVRPNT_QQRH_RAMANUJAN_ENDPOINT
+```
+
+The theorem concludes `FixedPrimeRamanujan θ`, definitionally $\theta=0$, from one independently constructed `AHVRPNTQQRHRamanujanCertificate p θ`. The certificate contains the Kuznetsov lower-rate detector, the actual AHVRPNT packet domination, the coherent QQRH receiver, and subexponential normalized control. The root conclusion is not a field of the certificate.
+
+[Read the endpoint package and attack ledger](Endpoint/README.md) · [Lean source](Endpoint/RamanujanEndpoint.lean) · [Machine-readable endpoint](Endpoint/endpoint.json)
+
+The source is pinned to Lean 4.33.0 and Mathlib `db584cd6d46c92f209a44c0f1c829460d327499d`. Construction of the source is not a compiler pass; native E: verification remains outstanding.
+
 ## Unramified $\mathrm{GL}_n$ and the Bernstein criterion
 
 Fix a unitary cuspidal representation $\pi$ and an unramified finite place $v$. Let $\rho$ be the largest modulus of its normalized Satake parameters. The degree-$N$ Bernstein row of the local Rankin–Selberg moments has total variation $V_N$ with exact growth
