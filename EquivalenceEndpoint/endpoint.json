@@ -1,0 +1,20 @@
+{
+  "schema": "attack-on-ramanujan-equivalence-endpoint-v1",
+  "classification": "B_TIER_CONDITIONAL_LEAN_EQUIVALENCE_SOURCE",
+  "package_path": "EquivalenceEndpoint",
+  "module": "RamanujanEquivalence",
+  "declaration": "AttackOnRamanujan.RAMANUJAN_IFF_KUZNETSOV_ENERGY_SUBEXPONENTIAL",
+  "build_target": "+RamanujanEquivalence:leanArts",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "left_statement": "AttackOnRamanujan.FixedPrimeRamanujan theta",
+  "right_statement": "AttackOnRamanujan.KuznetsovEnergySubexponential targetEnergy",
+  "bridge": "AttackOnRamanujan.KuznetsovExponentBridge p theta targetEnergy",
+  "evidence": {
+    "source_constructed": true,
+    "native_work_pass": false,
+    "axiom_audit": false,
+    "actual_kuznetsov_bridge_constructed": false,
+    "unconditional_ramanujan_claim": false
+  }
+}
