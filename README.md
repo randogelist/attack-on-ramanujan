@@ -108,3 +108,9 @@ git submodule update --init --recursive
 ```
 
 The repository records an exact gitlink commit. The `branch = main` entry in `.gitmodules` is an update hint only; the submodule does not move until the parent repository explicitly updates its gitlink.
+
+## Native E: Test workflow
+
+The project now mirrors the implemented `attack-on-stokes` separation between immutable research source and the private Test scheduler. The exact operational contract is in [CI_WORKFLOW.md](CI_WORKFLOW.md), with machine-readable records in [`ci/workflow.json`](ci/workflow.json) and [`ci/environment.json`](ci/environment.json).
+
+The `Endpoint` package carries a committed dependency lock. A project push does not compile Lean. Each attempt is a fresh five-field request on `randogelist/test/main`, bound to an exact source commit, package, target and explicit `leaner-e-XX` worker. An exit-zero native build is a work pass for the conditional endpoint source only; axiom audit, final certification and the open AHVRPNT/QQRH providers remain separate.
