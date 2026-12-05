@@ -12,3 +12,12 @@ name = "ArccosHarness"
 
 [[lean_lib]]
 name = "ArccosReference"
+
+[[lean_lib]]
+name = "ArccosBounds"
+
+[[lean_lib]]
+name = "ArccosPolynomial"
+
+[[lean_lib]]
+name = "ArccosIndependent"
