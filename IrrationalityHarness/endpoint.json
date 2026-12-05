@@ -1,0 +1,43 @@
+{
+  "schema": "uniform-seeded-irrationality-harness-v1",
+  "goal": "UNIFORM_SEEDED_SINGLE_NEGATIVE_IRRATIONALITY",
+  "benchmark": "Real.arccos 0",
+  "package": "IrrationalityHarness",
+  "target": "+ArccosHarness:leanArts",
+  "declaration": "UniformSeededArccos.UNIFORM_SEEDED_SINGLE_NEGATIVE_IRRATIONALITY_ARCCOS",
+  "seed_space": {
+    "size": 36,
+    "negative_count": 13,
+    "negative_seeds": [
+      12,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "witness": "2*(u+v)-k^k"
+  },
+  "open_obligations": [
+    "IntegralPositivity",
+    "IntegralIntegrality",
+    "IntegralUniformBound"
+  ],
+  "classification": "CONDITIONAL_LEAN_SOURCE_CANDIDATE",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "reference_target": "+ArccosReference:leanArts",
+  "worker_assignment": null,
+  "evidence": {
+    "native_work_pass": false,
+    "independent_unconditional_proof": false,
+    "final_certification": false
+  }
+}
