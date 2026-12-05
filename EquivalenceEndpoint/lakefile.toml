@@ -12,3 +12,6 @@ name = "RamanujanEquivalence"
 
 [[lean_lib]]
 name = "RamanujanArithmeticCertificate"
+
+[[lean_lib]]
+name = "RamanujanKuznetsovBridge"

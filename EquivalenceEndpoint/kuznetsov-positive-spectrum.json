@@ -1,0 +1,44 @@
+{
+  "classification": "POSITIVE_SPECTRUM_RECEIVING_BRIDGE_SOURCE_NOT_NATIVE_VERIFIED",
+  "package": "EquivalenceEndpoint",
+  "module": "RamanujanKuznetsovBridge",
+  "build_target": "+RamanujanKuznetsovBridge:leanArts",
+  "base_commit": "7222012c5d447363dbd625e967f535c67acdcaf9",
+  "dependency": "RamanujanArithmeticCertificate",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "declarations": [
+    "EVEN_MOMENT_TEMPERED_BOUNDS",
+    "EVEN_MOMENT_REAL_LOWER",
+    "SPECTRAL_POINT_LOWER",
+    "TEMPERED_SPECTRAL_UPPER",
+    "EXCEPTIONAL_SPECTRAL_LOWER",
+    "KUZNETSOV_BOUNDS_OF_POSITIVE_SPECTRUM",
+    "RAMANUJAN_IFF_COFINAL_CERTIFICATE_OF_POSITIVE_SPECTRUM",
+    "RAMANUJAN_IFF_LIMINF_OF_POSITIVE_SPECTRUM",
+    "RAMANUJAN_IFF_FINITE_READOUT_OF_POSITIVE_SPECTRUM"
+  ],
+  "proved_in_candidate": [
+    "unit-circle finite even-moment upper and lower bounds",
+    "real-root finite even-moment lower bound",
+    "positive-measure integration bounds",
+    "exceptional singleton mass extraction",
+    "KuznetsovBounds from bounded cutoff error"
+  ],
+  "external_obligations": [
+    "actual level-one automorphic family and selected reciprocal root data",
+    "positive finite Kuznetsov measure and moment integrability",
+    "actual finite Kloosterman/Bessel transform readout",
+    "bounded cutoff error via Kuznetsov trace identity and tail estimate"
+  ],
+  "prior_request": "ramanujan-arithmetic-certificate-7222012-e01-r1",
+  "evidence": {
+    "source_prepared": true,
+    "native_request_submitted": false,
+    "native_work_pass": false,
+    "axiom_audit": false,
+    "final_certification": false
+  },
+  "local_lean_execution": false,
+  "worker_assignment": null
+}
