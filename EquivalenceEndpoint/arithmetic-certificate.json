@@ -1,0 +1,50 @@
+{
+  "classification": "CONDITIONAL_RECEIVING_EQUIVALENCE_SOURCE_NOT_VERIFIED",
+  "package": "EquivalenceEndpoint",
+  "module": "RamanujanArithmeticCertificate",
+  "build_target": "+RamanujanArithmeticCertificate:leanArts",
+  "namespace": "AttackOnRamanujan.ArithmeticCertificate",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "base_commit": "334cf9690b2b4692d1b4cfd01a722c6d5fdb370f",
+  "provider_adopted_pin": null,
+  "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "declarations": [
+    "COFINAL_POSITIVE_IFF_QUADRATIC_THRESHOLD",
+    "EVENTUAL_POSITIVE_IFF_QUADRATIC_THRESHOLD",
+    "EVENTUAL_BELOW_TO_COFINAL_BELOW",
+    "COFINAL_POSITIVE_IFF_WITNESS_SEQUENCE",
+    "TEMPERED_EVENTUALLY_BELOW",
+    "EXCEPTIONAL_EVENTUALLY_ABOVE",
+    "RAMANUJAN_IFF_COFINAL_QUADRATIC_THRESHOLD",
+    "RAMANUJAN_IFF_EVENTUAL_QUADRATIC_THRESHOLD",
+    "RAMANUJAN_IFF_COFINAL_CERTIFICATE",
+    "RAMANUJAN_IFF_EVENTUAL_CERTIFICATE",
+    "RAMANUJAN_IFF_COFINAL_SMALL_QUADRATIC",
+    "RAMANUJAN_IFF_NORMALIZED_LIMINF_LT_ONE",
+    "RAMANUJAN_IFF_CERTIFICATE_TENDS_TO_TOP",
+    "RAMANUJAN_IFF_FINITE_READOUT_CERTIFICATE",
+    "RAMANUJAN_CERTIFICATE_EQUIVALENCE_ATLAS"
+  ],
+  "unconditional_local_lemmas": [
+    "COFINAL_POSITIVE_IFF_QUADRATIC_THRESHOLD",
+    "EVENTUAL_POSITIVE_IFF_QUADRATIC_THRESHOLD",
+    "EVENTUAL_BELOW_TO_COFINAL_BELOW",
+    "COFINAL_POSITIVE_IFF_WITNESS_SEQUENCE"
+  ],
+  "bridge": "KuznetsovBounds RP T",
+  "open": [
+    "actual Kloosterman and Bessel-transform functions",
+    "exact Kuznetsov identity and tail estimate",
+    "actual spectral quantitative bounds"
+  ],
+  "evidence": {
+    "source_prepared": true,
+    "native_request_submitted": false,
+    "native_work_pass": false,
+    "axiom_audit": false,
+    "final_certification": false
+  },
+  "local_lean_execution": false,
+  "worker_assignment": null
+}
